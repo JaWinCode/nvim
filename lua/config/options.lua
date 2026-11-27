@@ -1,4 +1,9 @@
 
+-- Ubuntu's neovim package ships treesitter parsers in /usr/lib/nvim/parser
+-- but never adds that dir to runtimepath, so built-in ftplugins (e.g. lua.lua)
+-- fail to find them. Add it manually.
+vim.opt.runtimepath:append("/usr/lib/nvim")
+
 -- remove header / banner from netrw
 vim.g.netrw_banner = 0
 
